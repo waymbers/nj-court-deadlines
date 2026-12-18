@@ -1,0 +1,13 @@
+{
+  "rules_index": {"title": "Rules of Court", "url": "https://www.njcourts.gov/attorneys/rules-of-court"},
+  "1:3-1": {"title": "Computation of Time", "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=24181"},
+  "1:3-3": {"title": "Additional Time After Service by Ordinary Mail", "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=24191"},
+  "1:6-1": {"title": "Motions", "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=24286"},
+  "1:6-3": {"title": "Filing and Service of Motions", "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=24296"},
+  "4:6-1": {"title": "Time to Answer", "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=27586"},
+  "4:49-2": {"title": "Reconsideration", "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=28451"},
+  "2:4-1": {"title": "Time for Appeal", "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=26131"},
+  "2:4-3": {"title": "Tolling of Time for Appeal", "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=26141"},
+  "court_year_order": {"title": "Court Year Order (2026–2027)", "url": "https://www.njcourts.gov/sites/default/files/notices/2025/07/n250725d.pdf"},
+  "recess_order": {"title": "November 27, 2026 Court Recess Order", "url": "https://www.njcourts.gov/notices/order-day-after-thanksgiving-2026-friday-november-27-2026-designated-a-court-recess-day"}
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel>=0.46.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nj-court-deadlines"
+version = "0.1.0"
+description = "Conservative, source-linked New Jersey deadline interface"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==1.30.0"]
+rest = ["fastapi==0.162.5", "starlette>=1.3.1", "uvicorn==0.34.3"]
+test = ["pytest>=8,<9", "httpx>=0.27,<1", "build>=1,<2"]
+
+[project.scripts]
+nj-deadlines = "nj_court_deadlines.cli:main"
+nj-deadlines-mcp = "nj_court_deadlines.mcp_server:main"
+
+[tool.setuptools.package-data]
+nj_court_deadlines = ["data/*.json"]
