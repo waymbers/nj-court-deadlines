@@ -2,8 +2,8 @@
 
 An application-independent Python interface for New Jersey court deadlines.
 **This is an incomplete, fail-closed prototype: it calculates no filing dates.**
-The Judiciary website could not be resolved on December 18, 2026, so the
-referenced rule texts and court calendar orders could not be verified. No rule
+On December 25, 2026, all 11 Judiciary links returned HTTP 403 or 503.
+See the [collection report](evidence/2026-12-25/manifest.json). No rule
 edition, calendar, court, deadline type, or historical period is currently
 supported for calculation. Do not rely on this package for a filing deadline.
 
@@ -99,3 +99,20 @@ Run `python -m pip install '.[mcp,rest,test]'` and `python -m pytest -q`.
 The tests exercise the fail-closed contract, not legal correctness. The CI
 matrix is configured for Python 3.10–3.13, but its results must be checked on
 the actual workflow run.
+
+### Collecting official evidence
+
+Run `python scripts/collect.py review` from the checkout with Pandoc and
+Poppler's pdftotext installed, or dispatch the **Collect NJ Judiciary documents
+for review** workflow. Use a fresh output directory each time. Only direct
+HTTPS responses from www.njcourts.gov are accepted. Redirects require manual
+link review. A failed batch exits nonzero and retains the report and partial
+results in the directory or the judiciary-review artifact.
+
+Compare each original against its text extraction, including tables, notes,
+amendments and cross-references. The identifier can appear in navigation.
+A pending_review result cannot establish identity, completeness or authority.
+Follow official linked orders separately, including any amendments, and check
+the actual motion calendar before using a return date. Collection never
+changes runtime rules. The packaged retrieval date describes the last
+recorded batch in this checkout.

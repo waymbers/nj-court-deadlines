@@ -18,7 +18,7 @@ def get_rule_source(identifier: str) -> dict[str, Any]:
         "effective_through": None,
         "source_edition": None,
         "retrieved_at": None,
-        "retrieval_attempted_at": "2026-12-18",
+        "retrieval_attempted_at": "2026-12-25",
         "verification_state": "unverified: official site unavailable during retrieval attempt",
         "content_fingerprint": None,
     }

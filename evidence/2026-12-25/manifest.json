@@ -1,0 +1,68 @@
+{
+  "rules_index": {
+    "url": "https://www.njcourts.gov/attorneys/rules-of-court",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:33.723780+00:00",
+    "error": "HTTP 403"
+  },
+  "1:3-1": {
+    "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=24181",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:33.942089+00:00",
+    "error": "HTTP 503"
+  },
+  "1:3-3": {
+    "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=24191",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:34.076612+00:00",
+    "error": "HTTP 403"
+  },
+  "1:6-1": {
+    "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=24286",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:34.312141+00:00",
+    "error": "HTTP 503"
+  },
+  "1:6-3": {
+    "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=24296",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:34.447399+00:00",
+    "error": "HTTP 403"
+  },
+  "4:6-1": {
+    "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=27586",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:34.594744+00:00",
+    "error": "HTTP 503"
+  },
+  "4:49-2": {
+    "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=28451",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:34.705837+00:00",
+    "error": "HTTP 403"
+  },
+  "2:4-1": {
+    "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=26131",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:34.966130+00:00",
+    "error": "HTTP 503"
+  },
+  "2:4-3": {
+    "url": "https://www.njcourts.gov/njcourts_rules_of_court/get-term?tid=26141",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:35.084463+00:00",
+    "error": "HTTP 403"
+  },
+  "court_year_order": {
+    "url": "https://www.njcourts.gov/sites/default/files/notices/2025/07/n250725d.pdf",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:35.306359+00:00",
+    "error": "HTTP 403"
+  },
+  "recess_order": {
+    "url": "https://www.njcourts.gov/notices/order-day-after-thanksgiving-2026-friday-november-27-2026-designated-a-court-recess-day",
+    "status": "failed",
+    "attempted_at": "2026-12-25T18:12:35.551332+00:00",
+    "error": "HTTP 403"
+  }
+}
