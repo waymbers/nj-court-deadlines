@@ -33,3 +33,28 @@ def test_mixed_batch(tmp_path, monkeypatch):
     assert not (dest / "1_3-3.txt").exists()
     with pytest.raises(FileExistsError):
         collect.collect(dest)
+
+
+@pytest.mark.skipif(not shutil.which("pandoc"), reason="requires pandoc")
+def test_browser_import(tmp_path):
+    import base64
+    import subprocess
+    import sys
+
+    url = json.loads(collect.REGISTRY.read_text())["1:3-1"]["url"]
+    raw = b"<p>1:3-1 " + b"sample " * 50 + b"</p>"
+    record = dict(encoded=base64.b64encode(raw).decode(), mime="text/html",
+                  time="2026-12-25T15:00:00.000Z")
+    batch = tmp_path / "batch.json"
+    second = json.loads(collect.REGISTRY.read_text())["1:3-3"]["url"]
+    batch.write_text(json.dumps({url: record, second: dict(record, encoded="!"),
+                                 "https://other.example": record}))
+    dest = tmp_path / "review"
+    result = subprocess.run([sys.executable, "scripts/browser.py", batch, dest])
+    assert result.returncode == 1
+    report = json.loads((dest / "manifest.json").read_text())
+    assert report["1:3-1"]["origin"] == "unverified browser import"
+    assert report["1:3-1"]["status"] == "pending_review"
+    assert report["1:3-3"]["status"] == "failed"
+    assert report["court_year_order"]["status"] == "failed"
+    assert "https://other.example" not in report

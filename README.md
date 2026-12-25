@@ -116,3 +116,17 @@ Follow official linked orders separately, including any amendments, and check
 the actual motion calendar before using a return date. Collection never
 changes runtime rules. The packaged retrieval date describes the last
 recorded batch in this checkout.
+
+### Browser collection fallback
+
+Open nj-bookmark.html locally (regenerate with `python scripts/browser.py`
+after registry changes). Drag the link to the bookmarks bar. On the public,
+signed-out www.njcourts.gov rules page, click it once. It requests only
+registered same-origin documents, stops on 403 or 429, and saves one local
+nj-batch.json. Browser policy or site restrictions may prevent collection.
+Do not disable protections. Keep the batch private.
+
+Run `python scripts/browser.py nj-batch.json review` with Pandoc and
+pdftotext installed. Missing or rejected documents produce a nonzero exit.
+Browser timestamps and content are supplied by the file and cannot prove
+provenance. Check each against the official publication before use.

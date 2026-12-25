@@ -56,7 +56,7 @@ def extract(key, data, mime):
     return body
 
 
-def collect(directory):
+def collect(directory, browser=None):
     directory.mkdir(parents=True, exist_ok=False)
     report = {}
     for key, source in json.loads(REGISTRY.read_text()).items():
@@ -64,7 +64,13 @@ def collect(directory):
         record = report[key] = dict(url=url, status="failed",
                                     attempted_at=datetime.now(timezone.utc).isoformat())
         try:
-            data, mime = download(url)
+            if browser:
+                record["origin"] = "unverified browser import"
+                record["imported_at"] = record.pop("attempted_at")
+                data, mime, timestamp = browser(url)
+            else:
+                data, mime = download(url)
+                timestamp = datetime.now(timezone.utc).isoformat()
             body = extract(key, data, mime)
             stem = key.replace(":", "_")
             raw = directory / (stem + (".pdf" if key == "court_year_order" else ".html"))
@@ -72,7 +78,7 @@ def collect(directory):
             raw.with_suffix(".txt").write_text(body, encoding="utf-8")
             record.update(status="pending_review", file=raw.name,
                           sha256=hashlib.sha256(data).hexdigest(),
-                          retrieved_at=datetime.now(timezone.utc).isoformat())
+                          retrieved_at=timestamp)
         except HTTPError as error:
             record["error"] = f"HTTP {error.code}"
         except (ValueError, OSError, subprocess.SubprocessError) as error:
