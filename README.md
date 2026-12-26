@@ -130,3 +130,20 @@ Run `python scripts/browser.py nj-batch.json review` with Pandoc and
 pdftotext installed. Missing or rejected documents produce a nonzero exit.
 Browser timestamps and content are supplied by the file and cannot prove
 provenance. Check each against the official publication before use.
+
+### Discover related public documents
+
+Run `python scripts/spider.py review/new-run` with Pandoc and pdftotext.
+The manual Judiciary workflow uses this spider. A branch push alone no longer
+requests court pages. The spider checks robots.txt, waits at least two seconds
+between page requests, rejects redirects, and stops on access challenges,
+401, 403, 429 or 503. Starting with the registry, it considers up to 40 URLs
+and two levels of relevant static links on www.njcourts.gov. It does not
+execute page scripts. Link labels and paths are discovery hints only.
+
+For offline processing run
+`python scripts/spider.py review/offline --batch nj-batch.json`.
+The bookmark collects only registry entries. Additional linked URLs missing
+from the batch are recorded as unavailable without making network requests.
+The manifest includes parent URLs, hashes and review status. A zero exit
+does not establish complete coverage, legal accuracy or current applicability.

@@ -6,7 +6,10 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
-from collect import LIMIT, REGISTRY, collect
+if __package__:
+    from .collect import LIMIT, REGISTRY, collect
+else:
+    from collect import LIMIT, REGISTRY, collect
 
 
 def build():
@@ -23,7 +26,7 @@ def build():
     )
 
 
-def import_batch(path, directory):
+def batch_reader(path):
     batch = json.loads(path.read_bytes())
     if not isinstance(batch, dict):
         raise ValueError("Invalid batch")
@@ -42,7 +45,11 @@ def import_batch(path, directory):
             raise ValueError("Oversize")
         return data, item["mime"], stamp.isoformat() + "Z"
 
-    return collect(directory, browser=read)
+    return read
+
+
+def import_batch(path, directory):
+    return collect(directory, browser=batch_reader(path))
 
 
 if __name__ == "__main__":

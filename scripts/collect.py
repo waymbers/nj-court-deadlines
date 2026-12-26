@@ -33,7 +33,7 @@ def download(url):
 
 
 def extract(key, data, mime):
-    pdf = key == "court_year_order"
+    pdf = key == "court_year_order" or (key is None and mime == "application/pdf")
     if pdf:
         if mime != "application/pdf" or not data.startswith(b"%PDF-"):
             raise ValueError("Expected court-year PDF")
@@ -50,7 +50,7 @@ def extract(key, data, mime):
                "recess_order": ["november 27, 2026", "recess"]}
     normalized = " ".join(body.lower().split())
     if len(normalized) < 200 or any(
-        marker not in normalized for marker in markers.get(key, [key])
+        marker not in normalized for marker in markers.get(key, [key] if key else [])
     ):
         raise ValueError("Insufficient text or missing document identifier")
     return body
@@ -83,6 +83,10 @@ def collect(directory, browser=None):
             record["error"] = f"HTTP {error.code}"
         except (ValueError, OSError, subprocess.SubprocessError) as error:
             record["error"] = str(error)
+        if not browser and record.get("error") in {"HTTP 401", "HTTP 403", "HTTP 429", "HTTP 503", "Missing HTML or access challenge"}:
+            (directory / "manifest.json").write_text(json.dumps(report, indent=2) + "\n")
+            print(key, record["error"], "Stopping collection")
+            return 1
         print(key, record.get("error", record["status"]), flush=True)
         (directory / "manifest.json").write_text(json.dumps(report, indent=2) + "\n")
     return int(any(row["status"] == "failed" for row in report.values()))
