@@ -19,10 +19,15 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def download(url):
+def download(url, *, host="www.njcourts.gov"):
+    if host not in {"www.njcourts.gov", "www.nj.gov", "www.njstatelib.org", "pub.njleg.gov",
+                    "njleg.state.nj.us"}:
+        raise ValueError("Unapproved publication host")
+    if host == "njleg.state.nj.us" and url != "https://njleg.state.nj.us/robots.txt":
+        raise ValueError("Only the Legislature's robots policy is permitted here")
     parts = urlsplit(url)
-    if (parts.scheme, parts.netloc) != ("https", "www.njcourts.gov"):
-        raise ValueError("Outside NJ Judiciary origin")
+    if (parts.scheme, parts.netloc) != ("https", host):
+        raise ValueError("Outside selected NJ origin")
     with build_opener(NoRedirect).open(url, timeout=30) as response:
         if response.status != 200:
             raise ValueError(f"HTTP {response.status}")
@@ -36,11 +41,11 @@ def extract(key, data, mime):
     pdf = key == "court_year_order" or (key is None and mime == "application/pdf")
     if pdf:
         if mime != "application/pdf" or not data.startswith(b"%PDF-"):
-            raise ValueError("Expected court-year PDF")
+            raise ValueError("Expected PDF document")
         command = ["pdftotext", "-layout", "-", "-"]
     else:
         if mime != "text/html" or re.search(
-            rb"request unsuccessful|incapsula incident|access denied|verify you are human", data, re.I
+            rb"request unsuccessful|incapsula incident|access denied|<title>[^<]*crowdsec challenge|verify you are human", data, re.I
         ):
             raise ValueError("Missing HTML or access challenge")
         command = ["pandoc", "--from=html", "--to=plain", "--wrap=none"]

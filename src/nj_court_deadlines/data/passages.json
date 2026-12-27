@@ -1,0 +1,241 @@
+{
+  "library": {
+    "url": "https://www.njstatelib.org/research_library/legal_resources/nj_legal_resources/judiciary/",
+    "parent": null,
+    "status": "directory",
+    "retrieved_at": "2026-12-27T01:31:29.434084+00:00",
+    "sha256": "c74e3beb281c7856a664610de78b863ccfaa82217c4c3f3fd46ccc705725fe61",
+    "rules_index_link": "https://www.njcourts.gov/attorneys/rules-of-court",
+    "passages": []
+  },
+  "opra_law": {
+    "url": "https://pub.njleg.gov/bills/2024/PL24/16_.PDF",
+    "parent": null,
+    "status": "pending_review",
+    "retrieved_at": "2026-12-27T01:31:32.673705+00:00",
+    "sha256": "1eb71fa4671dd825ecba36ac6561b2993b1dd960d90c319794dad288018c8431",
+    "passages": [
+      {
+        "topic": "opra_denial",
+        "authority": "P.L. 2024, c. 16, §3, N.J.S.A. 47:1A-6",
+        "locator": "PDF page 12",
+        "excerpt": "A person who is denied access to a government record by the custodian of the record, at the option of the requestor who is accurately identified by name, may, within 45 days of the date of denial: institute a proceeding to challenge the custodian’s decision by filing an action in Superior Court which shall be heard in the vicinage where it is filed by a Superior Court Judge who has been designated to hear such cases because of that judge’s knowledge and expertise in matters relating to access to government records; or in lieu of filing an action in Superior Court, file a complaint with the Government Records Council established pursuant to section 8 of P.L.2001, c.404 (C.47:1A-7).",
+        "relation": "within",
+        "days": 45,
+        "day_type": "unspecified",
+        "trigger_phrase": "of the date of denial",
+        "status": "pending_review"
+      },
+      {
+        "topic": "opra_appeal",
+        "authority": "P.L. 2024, c. 16, §4, N.J.S.A. 47:1A-7(e)",
+        "locator": "PDF page 15",
+        "excerpt": "A decision of the council may be appealed to the Appellate Division of the Superior Court. Such appeals shall be filed within 45 days from the date the council renders a decision.",
+        "relation": "within",
+        "days": 45,
+        "day_type": "unspecified",
+        "trigger_phrase": "from the date the council renders a decision",
+        "status": "pending_review"
+      }
+    ]
+  },
+  "mediation_law": {
+    "url": "https://pub.njleg.gov/bills/2018/PL19/64_.PDF",
+    "parent": null,
+    "status": "pending_review",
+    "retrieved_at": "2026-12-27T01:31:35.134663+00:00",
+    "sha256": "40a556a3fa6294d60690e862f3b92375a9a28c9319e378557914df1a9d8635f3",
+    "passages": [
+      {
+        "topic": "foreclosure_mediation",
+        "authority": "P.L. 2019, c. 64, §4(a), N.J.S.A. 2A:50-77",
+        "locator": "PDF page 2",
+        "excerpt": "The courts shall provide the homeowner-borrower no less than 60 days following receipt of the foreclosure complaint and summons to initiate mediation.",
+        "relation": "no less than",
+        "days": 60,
+        "day_type": "unspecified",
+        "trigger_phrase": "following receipt of the foreclosure complaint and summons",
+        "status": "pending_review"
+      }
+    ]
+  },
+  "labor": {
+    "url": "https://www.nj.gov/labor/myunemployment/appeals/",
+    "parent": null,
+    "status": "directory",
+    "retrieved_at": "2026-12-27T01:31:37.914540+00:00",
+    "sha256": "7b7e4fa33c7fb54c37ea42eb791f531fa5fd1d3f6e5ea9f8f64a33601d821b09",
+    "passages": []
+  },
+  "board": {
+    "url": "https://www.nj.gov/labor/myunemployment/appeals/boardofreview/",
+    "parent": "labor",
+    "status": "pending_review",
+    "retrieved_at": "2026-12-27T01:31:40.467441+00:00",
+    "sha256": "a8a655f17bee88faad61dd9140e69dced9c6d1b6473ef7ff39e3fa97548fc3dc",
+    "passages": [
+      {
+        "topic": "labor_board_appeal",
+        "authority": "Board of Review, Right to Further Appeal",
+        "locator": "HTML line 842",
+        "excerpt": "Any interested party to a proceeding before the Board of Review may secure judicial review of the final decision of the Board of Review by filing a written appeal within 45 days of the mailing date of the decision.",
+        "relation": "within",
+        "days": 45,
+        "day_type": "unspecified",
+        "trigger_phrase": "of the mailing date of the decision",
+        "status": "pending_review"
+      }
+    ]
+  },
+  "education": {
+    "url": "https://www.nj.gov/education/legal/commissioner/2026decisions.shtml",
+    "parent": null,
+    "status": "directory",
+    "retrieved_at": "2026-12-27T01:31:42.848311+00:00",
+    "sha256": "b897014407716b02080ef892e462bfe659197569b765efe0a224fae324e44602",
+    "passages": []
+  },
+  "order": {
+    "url": "https://www.nj.gov/education/legal/commissioner/2026/515-26.pdf",
+    "parent": "education",
+    "status": "pending_review",
+    "retrieved_at": "2026-12-27T01:31:45.482235+00:00",
+    "sha256": "bda6df6734a1d4d18f67c5ba5c5ae39ec8866f1c823f451cb4c3163e332c019f",
+    "passages": [
+      {
+        "topic": "education_appeal",
+        "authority": "NJ Commissioner of Education 515-26, footnote 1",
+        "locator": "PDF page 2",
+        "excerpt": "Under N.J.Ct.R. 2:4-1(b), a notice of appeal must be filed with the Appellate Division within 45 days from the date of mailing of this decision.",
+        "relation": "within",
+        "days": 45,
+        "day_type": "unspecified",
+        "trigger_phrase": "from the date of mailing of this decision",
+        "status": "pending_review"
+      }
+    ]
+  },
+  "council": {
+    "url": "https://www.nj.gov/grc/laws/",
+    "parent": null,
+    "status": "directory",
+    "retrieved_at": "2026-12-27T01:31:47.749138+00:00",
+    "sha256": "af470aa9008433e7e8ff2cce4b0516d7ed8fdc9afc893acf94fac55165dba354",
+    "passages": []
+  },
+  "opra": {
+    "url": "https://www.nj.gov/grc/laws/act/",
+    "parent": "council",
+    "status": "pending_review",
+    "retrieved_at": "2026-12-27T01:31:50.754510+00:00",
+    "sha256": "e383f342488113820e4bd7f23e869064c31182c9602298a177b972878a627c5a",
+    "passages": [
+      {
+        "topic": "opra_denial",
+        "authority": "GRC readable OPRA, C.47:1A-6 (September 3, 2024)",
+        "locator": "HTML line 3036",
+        "excerpt": "A person who is denied access to a government record by the custodian of the record, at the option of the requestor who is accurately identified by name, may, within 45 days of the date of denial:",
+        "relation": "within",
+        "days": 45,
+        "day_type": "unspecified",
+        "trigger_phrase": "of the date of denial",
+        "status": "pending_review"
+      },
+      {
+        "topic": "opra_appeal",
+        "authority": "GRC readable OPRA, C.47:1A-7 (September 3, 2024)",
+        "locator": "HTML line 3556",
+        "excerpt": "A decision of the council may be appealed to the Appellate Division of the Superior Court. Such appeals shall be filed within 45 days from the date the council renders a decision.",
+        "relation": "within",
+        "days": 45,
+        "day_type": "unspecified",
+        "trigger_phrase": "from the date the council renders a decision",
+        "status": "pending_review"
+      }
+    ]
+  },
+  "requestors": {
+    "url": "https://www.nj.gov/grc/public/",
+    "parent": null,
+    "status": "directory",
+    "retrieved_at": "2026-12-27T01:31:53.046382+00:00",
+    "sha256": "b83f063d238dafc94afa481237bd2ce499c63186b86fd667cfa36bb0c0955107",
+    "passages": []
+  },
+  "opra_faq": {
+    "url": "https://www.nj.gov/grc/public/faqs/",
+    "parent": "requestors",
+    "status": "pending_review",
+    "retrieved_at": "2026-12-27T01:31:55.530572+00:00",
+    "sha256": "1a23fb5434b0f6df01ebd8d6334edccb5d132d25af078e9371b3b4e73d6893e9",
+    "passages": [
+      {
+        "topic": "opra_appeal",
+        "authority": "GRC FAQ, Step 9",
+        "locator": "HTML line 678",
+        "excerpt": "A final decision of the Council may be appealed to the Appellate Division of the New Jersey Superior Court within 45 calendar days from the date the decision is rendered.",
+        "relation": "within",
+        "days": 45,
+        "day_type": "calendar",
+        "trigger_phrase": "from the date the decision is rendered",
+        "status": "pending_review"
+      }
+    ]
+  },
+  "housing": {
+    "url": "https://www.nj.gov/dca/hmfa/",
+    "parent": null,
+    "status": "directory",
+    "retrieved_at": "2026-12-27T01:31:57.950564+00:00",
+    "sha256": "ce2a2b39aa030d9e8aa4b97e4cd2fa781b5507cd9b948bbe37e9e06b24f622fb",
+    "passages": []
+  },
+  "mediation": {
+    "url": "https://www.nj.gov/dca/hmfa/homeowners/foreclosure-prevention/",
+    "parent": "housing",
+    "status": "pending_review",
+    "retrieved_at": "2026-12-27T01:32:00.172661+00:00",
+    "sha256": "94fab53c52347c8c62460cb8974eee13d2c0716aef920ff3683674696d7f764c",
+    "passages": [
+      {
+        "topic": "foreclosure_mediation",
+        "authority": "NJHMFA, Judiciary Mediation Program eligibility",
+        "locator": "HTML line 396",
+        "excerpt": "Mediation must be requested within 60 days after service of the foreclosure summons and complaint unless a court order is entered directing the parties to mediation.",
+        "relation": "within",
+        "days": 60,
+        "day_type": "unspecified",
+        "trigger_phrase": "after service of the foreclosure summons and complaint",
+        "status": "pending_review"
+      }
+    ]
+  },
+  "taxation": {
+    "url": "https://www.nj.gov/treasury/taxation/ot8.shtml",
+    "parent": null,
+    "status": "directory",
+    "retrieved_at": "2026-12-27T01:32:02.529895+00:00",
+    "sha256": "b5c0187e67264641763187fb36bd63ca8f67f2e0e27ed02e68668a8e869cad66",
+    "passages": []
+  },
+  "tax": {
+    "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/sales/anj1.pdf",
+    "parent": "taxation",
+    "status": "pending_review",
+    "retrieved_at": "2026-12-27T01:32:05.410810+00:00",
+    "sha256": "611d180a292c2c727801ec972c56adaa8c4566b7bbf9fe6eb15a1310273c4d52",
+    "passages": [
+      {
+        "topic": "tax_appeal",
+        "authority": "Division of Taxation ANJ-1, Appeal Rights, option 2 (Rev. 10/16)",
+        "locator": "PDF page 3",
+        "excerpt": "File an appeal with the required fee to the Tax Court. Your appeal must be received by the Tax Court within 90 days of the date of the determination;",
+        "relation": "within",
+        "days": 90,
+        "day_type": "unspecified",
+        "trigger_phrase": "of the date of the determination",
+        "status": "pending_review"
+      }
+    ]
+  }
+}

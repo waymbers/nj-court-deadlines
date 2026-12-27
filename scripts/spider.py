@@ -1,25 +1,25 @@
-"""Bounded discovery of NJ Judiciary review candidates."""
+"""Bounded discovery of NJ court deadlines and related NJ state publications."""
 import argparse
 import hashlib
 import json
 import re
 import subprocess
-import time
-from datetime import datetime, timezone
 from html.parser import HTMLParser
+from itertools import islice
 from pathlib import Path
-from urllib.error import HTTPError
 from urllib.parse import urldefrag, urljoin, urlsplit
-from urllib.robotparser import RobotFileParser
 
 if __package__:
-    from . import browser, collect
+    from . import browser, collect, official
 else:
     import browser
     import collect
+    import official
 
-HOST = "www.njcourts.gov"
-TOPIC = re.compile(r"rules?-of-court|court.year|recess|holiday|motion.calendar|"
+HOST = official.COURTS
+# Discovery leads only. They are not legal authority or verified calendar sources.
+INDEXES = ("https://www.njcourts.gov/attorneys/calendars", "https://www.njcourts.gov/notices")
+TOPIC = re.compile(r"rules?.of.court|court.year|recess|holiday|motion.(?:calendar|days?|schedule)|court.clos|emergenc.{1,12}order|"
                    r"amendment|time.computation|\b(?:1:3|1:6|2:4|4:6|4:49)-\d+\b", re.I)
 
 
@@ -61,7 +61,7 @@ def discover(url, data):
         if (parts.scheme, parts.netloc) != ("https", HOST):
             continue
         if not parts.path.startswith(("/attorneys/", "/notices/", "/sites/default/files/",
-                                      "/njcourts_rules_of_court/")):
+                                      "/njcourts_rules_of_court/", "/courts/", "/self-help/")):
             continue
         if TOPIC.search(label + " " + target) or (
                 parts.path.lower().endswith(".pdf") and "/notices/" in url):
@@ -69,26 +69,30 @@ def discover(url, data):
 
 
 def public_reader():
-    rules = RobotFileParser()
-    try:
-        raw, mime = collect.download(f"https://{HOST}/robots.txt")
-        if mime != "text/plain":
-            raise ValueError("Cannot verify robots policy")
-        rules.parse(raw.decode("utf-8-sig").splitlines())
-    except HTTPError as exc:
-        if exc.code != 404:
-            raise
-        rules.parse([])
-    rate = rules.request_rate("*")
-    delay = max(2, rules.crawl_delay("*") or 0, rate.seconds / rate.requests if rate else 0)
+    return official.reader(HOST)
 
-    def read(url):
-        if not rules.can_fetch("*", url):
-            raise PermissionError("Disallowed by robots.txt")
-        time.sleep(delay)
-        data, mime = collect.download(url)
-        return data, mime, datetime.now(timezone.utc).isoformat()
-    return read
+
+# Candidate extraction, not legal interpretation. Keep negative and conditional
+# language, mailing provisions and exceptions visible in the surrounding text.
+PERIOD = re.compile(
+    r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
+    r"(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?)"
+    r"(?:\s*\(\d+\))?[- ]+(?:(?:business|calendar|court|working) )?(?:hours?|days?|weeks?|months?|years?)\b", re.I)
+DATE = re.compile(
+    r"\b(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2},? \d{4}"
+    r"|\d{1,2}/\d{1,2}/\d{2,4}|\d{4}-\d{2}-\d{2})\b", re.I)
+
+
+def candidates(body):
+    for page, content in enumerate(body.split("\f"), 1):
+        text = official.clean(content)
+        for kind, regex in (("period", PERIOD), ("date", DATE)):
+            for hit in regex.finditer(text):
+                yield {"kind": kind, "value": hit.group(), "page": page,
+                       "offset_in_normalized_page": hit.start(),
+                       "context": text[max(0, hit.start()-240):hit.end()+240],
+                       "status": "pending_review"}
 
 
 def crawl(directory, offline=None):
@@ -96,6 +100,8 @@ def crawl(directory, offline=None):
     report = {"mode": "unverified import" if offline else "public", "pages": []}
     seeds = {v["url"]: k for k, v in json.loads(collect.REGISTRY.read_text()).items()}
     queue = dict.fromkeys(seeds, (None, 0))
+    if not offline:
+        queue.update(dict.fromkeys(INDEXES, (None, 0)))
     try:
         read = offline or public_reader()
         for number in range(40):
@@ -114,6 +120,8 @@ def crawl(directory, offline=None):
                 (directory / (stem + ".txt")).write_text(body, encoding="utf-8")
                 row.update(status="pending_review", file=filename, retrieved_at=stamp,
                            sha256=hashlib.sha256(raw).hexdigest())
+                hits = list(islice(candidates(body), 201))
+                row.update(candidates=hits[:200], truncated=len(hits) > 200)
                 if depth < 2 and mime == "text/html":
                     for target in discover(url, raw):
                         if len(queue) >= 40:
@@ -133,12 +141,27 @@ def crawl(directory, offline=None):
     return report
 
 
+def run(directory, batch=None, state_only=False):
+    if state_only:
+        directory.mkdir(parents=True, exist_ok=False)
+        failed = False
+    else:
+        result = crawl(directory, browser.batch_reader(batch) if batch else None)
+        failed = "stopped" in result or any(row["status"] == "failed" for row in result["pages"])
+        print("Judiciary:", result.get("stopped", f"{len(result['pages'])} pages attempted"))
+    if batch is None:
+        state = official.gather(directory / "state")
+        print("Official state passages:", sum(len(row.get("passages", [])) for row in state.values()))
+        failed |= any(row["status"] == "failed" for row in state.values())
+    return int(failed)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("directory", type=Path)
-    cli.add_argument("--batch", type=Path)
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--batch", type=Path, help="Read a saved Judiciary batch offline")
+    mode.add_argument("--state-only", action="store_true",
+                      help="Only the Legislature, State Library and agency publications")
     args = cli.parse_args()
-    result = crawl(args.directory, browser.batch_reader(args.batch) if args.batch else None)
-    print(json.dumps(result, indent=2))
-    raise SystemExit(int("stopped" in result or any(
-        row["status"] == "failed" for row in result["pages"])))
+    raise SystemExit(run(args.directory, args.batch, args.state_only))

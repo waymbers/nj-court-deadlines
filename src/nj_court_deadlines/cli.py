@@ -3,7 +3,7 @@
 import argparse
 import json
 
-from . import DeadlineRequest, calculate_deadline, calculate_motion_schedule, get_court_calendar, get_rule_source
+from . import DeadlineRequest, calculate_deadline, calculate_motion_schedule, get_court_calendar, get_deadline_evidence, get_rule_source
 
 
 def main() -> None:
@@ -19,6 +19,8 @@ def main() -> None:
     schedule = commands.add_parser("motion-schedule", help="Evaluate a motion schedule")
     schedule.add_argument("--anchor-date", required=True)
     schedule.add_argument("--court", required=True)
+    evidence = commands.add_parser("evidence", help="List NJ publication passages pending review")
+    evidence.add_argument("topic", nargs="?", default="")
     source = commands.add_parser("source", help="Look up an official source")
     source.add_argument("identifier")
     calendar = commands.add_parser("calendar", help="Look up a court calendar")
@@ -30,6 +32,8 @@ def main() -> None:
         result = calculate_deadline(DeadlineRequest(**args))
     elif command == "motion-schedule":
         result = calculate_motion_schedule(**args)
+    elif command == "evidence":
+        result = get_deadline_evidence(**args)
     elif command == "source":
         result = get_rule_source(**args)
     else:

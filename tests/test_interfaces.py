@@ -33,7 +33,11 @@ def test_real_mcp_stdio_call():
             async with ClientSession(read, write) as session:
                 await session.initialize()
                 tools = await session.list_tools()
-                assert len(tools.tools) == 7
+                assert len(tools.tools) == 8
+                evidence = await session.call_tool("get_deadline_evidence", {"topic": "opra_denial"})
+                assert not evidence.isError
+                assert evidence.structuredContent["status"] == "needs_review"
+                assert evidence.structuredContent["due_date"] is None
                 result = await session.call_tool("calculate_deadline", {
                     "deadline_type": "appeal", "anchor_date": "2026-12-01", "court": "Superior Court"})
                 assert not result.isError

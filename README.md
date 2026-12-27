@@ -2,6 +2,10 @@
 
 An application-independent Python interface for New Jersey court deadlines.
 **This is an incomplete, fail-closed prototype: it calculates no filing dates.**
+[Read the official NJ source findings](SOURCES.md). The December 27 UTC
+snapshot contains 10 passages from eight official publications. They are
+available for review separately from the deadline calculator.
+
 On December 25, 2026, all 11 Judiciary links returned HTTP 403 or 503.
 See the [collection report](evidence/2026-12-25/manifest.json). No rule
 edition, calendar, court, deadline type, or historical period is currently
@@ -38,7 +42,7 @@ Every deadline result has `status`, `due_date`, `anchor_date`, `court`,
 `warnings`, and `reason`. Clients should display the status and reason
 prominently, along with any date, source links, assumptions, trace, and
 warnings. **Never display `needs_review` or `unsupported` as a confirmed filing
-deadline.** This version always returns `unsupported` and a null date; it has
+deadline.** The calculator always returns `unsupported` and a null date; it has
 no date arithmetic, verified rule applicability, calendar, tolling, exception,
 service, or order-precedence implementation. It does not provide legal advice.
 The metadata structure allows editions to be recorded in future; it does not
@@ -59,6 +63,8 @@ assert result["status"] == "unsupported" and result["due_date"] is None
 nj-deadlines --help
 nj-deadlines calculate --type appeal --anchor-date 2026-12-01 --court 'Superior Court'
 nj-deadlines source 1:6-3
+nj-deadlines evidence
+nj-deadlines evidence opra_appeal
 ```
 
 ### MCP
@@ -66,6 +72,8 @@ nj-deadlines source 1:6-3
 Configure a local stdio client to launch `nj-deadlines-mcp` after installing the
 `mcp` extra. For example, call the `calculate_deadline` tool with
 `{"deadline_type":"appeal","anchor_date":"2026-12-01","court":"Superior Court"}`.
+Use `get_deadline_evidence` with an optional `topic` for publication excerpts,
+source links, locators, dates of retrieval, hashes and review notes.
 The other tools are `calculate_motion_schedule`, `compute_time_period`,
 `get_rule_source`, `get_court_calendar`, `explain_calculation`, and
 `check_deadline_applicability`.
@@ -76,6 +84,7 @@ For local development only:
 
 ```sh
 uvicorn nj_court_deadlines.rest:app --host 127.0.0.1 --port 8000
+curl http://127.0.0.1:8000/v1/evidence?topic=education_appeal
 curl -X POST http://127.0.0.1:8000/v1/deadlines \
   -H 'Content-Type: application/json' \
   -d '{"deadline_type":"appeal","anchor_date":"2026-12-01","court":"Superior Court"}'
@@ -102,20 +111,42 @@ the actual workflow run.
 
 ### Collecting official evidence
 
-Run `python scripts/collect.py review` from the checkout with Pandoc and
-Poppler's pdftotext installed, or dispatch the **Collect NJ Judiciary documents
-for review** workflow. Use a fresh output directory each time. Only direct
-HTTPS responses from www.njcourts.gov are accepted. Redirects require manual
-link review. A failed batch exits nonzero and retains the report and partial
-results in the directory or the judiciary-review artifact.
+Use Python 3.10+, Pandoc and Poppler's pdftotext. Run from the checkout
+with a fresh output directory for each run.
 
-Compare each original against its text extraction, including tables, notes,
-amendments and cross-references. The identifier can appear in navigation.
-A pending_review result cannot establish identity, completeness or authority.
-Follow official linked orders separately, including any amendments, and check
-the actual motion calendar before using a return date. Collection never
-changes runtime rules. The packaged retrieval date describes the last
-recorded batch in this checkout.
+```sh
+python scripts/spider.py review/full
+python scripts/spider.py review/state --state-only
+```
+
+The full run collects Judiciary pages into `manifest.json`, with original
+documents, extracted text, and up to 200 candidate dates or periods per
+document. It accepts up to 40 public Judiciary URLs over two link levels,
+including the calendar and notice indexes as discovery leads. Candidates
+include surrounding text and may contain publication dates or other unrelated
+numbers. Always check the original table or paragraph.
+
+Both runs collect supplementary official publications into
+`state/passages.json`. The spider inspects links on NJ agency directory
+pages before retrieving the selected linked publications. It reads HTML
+paragraphs, list items and PDF pages. Missing links, ambiguous passages or
+unexpected editions require review. Most NJ government pages have dynamic
+markup, so compare extracted passages as well as hashes across runs.
+The State Library is used only to confirm the rules index URL.
+
+The spider uses HTTPS, reads robots.txt and spaces downloads by at least
+two seconds per origin. It rejects document redirects. The Legislature's
+redirect to its specified state robots policy is handled separately.
+A 401, 403, 429, 503 or recognized challenge stops that publisher. Other
+publishers can still finish. A nonzero exit indicates a partial or failed
+run. The manual GitHub workflow retains partial results as an artifact.
+The older `scripts/collect.py` only processes the fixed Judiciary registry.
+
+The packaged evidence file is a snapshot. A run never promotes documents
+or changes legal coverage. After inspecting source text, identity, edition,
+exceptions and changes, maintainers can update the snapshot separately.
+Use `get_deadline_evidence()` to see available topics and review notes.
+Use `get_rule_source()` for the original unverified registry.
 
 ### Browser collection fallback
 
@@ -131,19 +162,7 @@ pdftotext installed. Missing or rejected documents produce a nonzero exit.
 Browser timestamps and content are supplied by the file and cannot prove
 provenance. Check each against the official publication before use.
 
-### Discover related public documents
-
-Run `python scripts/spider.py review/new-run` with Pandoc and pdftotext.
-The manual Judiciary workflow uses this spider. A branch push alone no longer
-requests court pages. The spider checks robots.txt, waits at least two seconds
-between page requests, rejects redirects, and stops on access challenges,
-401, 403, 429 or 503. Starting with the registry, it considers up to 40 URLs
-and two levels of relevant static links on www.njcourts.gov. It does not
-execute page scripts. Link labels and paths are discovery hints only.
-
-For offline processing run
+For offline link discovery and candidate extraction run
 `python scripts/spider.py review/offline --batch nj-batch.json`.
-The bookmark collects only registry entries. Additional linked URLs missing
-from the batch are recorded as unavailable without making network requests.
-The manifest includes parent URLs, hashes and review status. A zero exit
-does not establish complete coverage, legal accuracy or current applicability.
+This mode never contacts the network. The bookmark collects only registry
+entries. Links missing from the batch are recorded as unavailable.
