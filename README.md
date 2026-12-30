@@ -30,13 +30,14 @@ Requests specify `deadline_type`, ISO `anchor_date`, `court`, and optionally
 `service_method`, case `facts`, an `order` containing `date` and `authority`,
 or `days` and `direction` for `time_period`. Recognized names are
 `motion_moving`, `motion_opposition`, `motion_reply`, `civil_answer`,
-`reconsideration`, `appeal`, and `time_period`; recognition does **not** mean
-that a calculation is supported. No case order can override a missing baseline.
+`reconsideration`, `appeal`, and `time_period`; recognition does **not**
+mean that a calculation is supported. No case order can override a missing
+baseline.
 
 Every deadline result has `status`, `due_date`, `anchor_date`, `court`,
-`authorities`, `rule_edition`, `calendar_id`, `assumptions`, ordered `trace`,
-`warnings`, and `reason`. Clients should display the status and reason
-prominently, along with any date, source links, assumptions, trace, and
+`authorities`, `rule_edition`, `calendar_id`, `assumptions`, ordered
+`trace`, `warnings`, and `reason`. Clients should display the status and
+reason prominently, along with any date, source links, assumptions, trace, and
 warnings. **Never display `needs_review` or `unsupported` as a confirmed filing
 deadline.** This version always returns `unsupported` and a null date; it has
 no date arithmetic, verified rule applicability, calendar, tolling, exception,
@@ -64,11 +65,20 @@ nj-deadlines source 1:6-3
 ### MCP
 
 Configure a local stdio client to launch `nj-deadlines-mcp` after installing the
-`mcp` extra. For example, call the `calculate_deadline` tool with
-`{"deadline_type":"appeal","anchor_date":"2026-12-01","court":"Superior Court"}`.
-The other tools are `calculate_motion_schedule`, `compute_time_period`,
-`get_rule_source`, `get_court_calendar`, `explain_calculation`, and
-`check_deadline_applicability`.
+`mcp` extra. The server exposes eight tools:
+
+- `get_capabilities` — returns protocol version, supported names, verified
+  coverage, and safety invariants.
+- `calculate_deadline`
+- `calculate_motion_schedule`
+- `compute_time_period`
+- `get_rule_source`
+- `get_court_calendar`
+- `explain_calculation`
+- `check_deadline_applicability`
+
+Every calculation tool is fail-closed. A client must treat `status:
+unsupported` and a null `due_date` as a non-result, not as a filing date.
 
 ### REST
 
@@ -76,6 +86,8 @@ For local development only:
 
 ```sh
 uvicorn nj_court_deadlines.rest:app --host 127.0.0.1 --port 8000
+curl http://127.0.0.1:8000/healthz
+curl http://127.0.0.1:8000/v1/capabilities
 curl -X POST http://127.0.0.1:8000/v1/deadlines \
   -H 'Content-Type: application/json' \
   -d '{"deadline_type":"appeal","anchor_date":"2026-12-01","court":"Superior Court"}'
