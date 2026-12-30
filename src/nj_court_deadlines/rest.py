@@ -5,7 +5,7 @@ from typing import Any, Optional
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import DeadlineRequest, calculate_deadline
+from . import DeadlineRequest, get_capabilities, calculate_deadline
 
 
 class RequestModel(BaseModel):
@@ -22,6 +22,17 @@ class RequestModel(BaseModel):
 
 
 app = FastAPI(title="NJ Court Deadlines", version="0.1.0")
+
+
+@app.get("/healthz")
+def health() -> dict[str, Any]:
+    """Liveness only; this does not assert that legal coverage is available."""
+    return {"status": "ok", "calculation_status": get_capabilities()["calculation_status"]}
+
+
+@app.get("/v1/capabilities")
+def capabilities() -> dict[str, Any]:
+    return get_capabilities()
 
 
 @app.post("/v1/deadlines")
